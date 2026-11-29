@@ -180,122 +180,247 @@
       /* Main Menu Styles */
       #main-menu {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(180deg, #78a7ff 0%, #c9e4ff 50%, #90c956 50%, #5a8f3a 100%);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        inset: 0;
+        background: linear-gradient(180deg, #73a9cb 0%, #a8c9d8 52%, #30352f 52%, #242922 100%);
+        display: grid;
+        place-items: center;
         z-index: 10000;
+        overflow: hidden;
         font-family: 'Segoe UI', Arial, sans-serif;
       }
 
-      #main-menu.hidden {
-        display: none;
+      #main-menu::before {
+        content: '';
+        position: absolute;
+        inset: 52% 0 0;
+        background: #30352f;
+        z-index: 0;
+      }
+
+      #main-menu::after {
+        content: none;
+      }
+
+      .menu-cave {
+        --cave-block: calc(100vw / 24);
+        position: absolute;
+        z-index: 1;
+        inset: 52% 0 0;
+        display: grid;
+        grid-template-columns: repeat(24, var(--cave-block));
+        grid-template-rows: repeat(6, var(--cave-block));
+        justify-content: center;
+        align-content: start;
+        pointer-events: none;
+        image-rendering: pixelated;
+        overflow: hidden;
+      }
+
+      .cave-tile {
+        width: var(--cave-block);
+        height: var(--cave-block);
+        aspect-ratio: 1;
+        background-image: url('assets/textures/block/stone.png');
+        background-position: center;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        filter: brightness(0.82);
+        image-rendering: pixelated;
+      }
+
+      .cave-tile.dirt { background-image: url('assets/textures/block/dirt.png'); filter: brightness(0.9); }
+      .cave-tile.coal { background-image: url('assets/textures/block/coal_ore.png'); }
+      .cave-tile.copper { background-image: url('assets/textures/block/copper_ore.png'); }
+      .cave-tile.iron { background-image: url('assets/textures/block/iron_ore.png'); }
+      .cave-tile.diamond { background-image: url('assets/textures/block/diamond_ore.png'); }
+      .cave-tile.andesite { background-image: url('assets/textures/block/andesite.png'); }
+      .cave-tile.diorite { background-image: url('assets/textures/block/diorite.png'); }
+      .cave-tile.granite { background-image: url('assets/textures/block/granite.png'); }
+      .cave-tile.deepslate { background-image: url('assets/textures/block/deepslate.png'); }
+
+      .menu-grassrow {
+        --grass-block: calc(100vw / 24);
+        position: absolute;
+        z-index: 3;
+        top: calc(52% - var(--grass-block));
+        left: 0;
+        width: 100%;
+        height: var(--grass-block);
+        display: grid;
+        grid-template-columns: repeat(24, var(--grass-block));
+        pointer-events: none;
+        image-rendering: pixelated;
+      }
+
+      .menu-grassblock {
+        width: var(--grass-block);
+        height: var(--grass-block);
+        background-image: url('assets/textures/block/grass_block_side.png');
+        background-position: center;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        image-rendering: pixelated;
+      }
+
+      #main-menu.hidden { display: none; }
+
+      .menu-shell {
+        position: relative;
+        z-index: 4;
+        width: min(520px, calc(100vw - 40px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        animation: menuEnter 700ms cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      @keyframes menuEnter {
+        from { opacity: 0; transform: translateY(18px) scale(.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
 
       #menu-title {
-        font-size: 72px;
-        font-weight: bold;
-        color: #fff;
-        text-shadow: 
-          4px 4px 0 #3f3f3f,
-          -2px -2px 0 #3f3f3f,
-          2px -2px 0 #3f3f3f,
-          -2px 2px 0 #3f3f3f,
-          0 6px 10px rgba(0,0,0,0.4);
-        margin-bottom: 60px;
-        letter-spacing: 4px;
-      }
-
-      @keyframes titleFloat {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
+        margin: 0;
+        color: #f7f7f2;
+        font-family: Impact, 'Arial Black', sans-serif;
+        font-size: clamp(54px, 9vw, 92px);
+        line-height: .92;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-align: center;
+        text-shadow:
+          0 5px 0 #8a8a82,
+          0 9px 0 #494d48,
+          0 16px 24px rgba(23, 45, 31, 0.42);
+        -webkit-text-stroke: 2px #3d443f;
       }
 
       #menu-subtitle {
-        font-size: 18px;
+        margin: 24px 0 34px;
         color: #fff;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        margin-bottom: 40px;
-        opacity: 0.9;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 8px rgba(34, 69, 43, 0.75);
+      }
+
+      .menu-actions {
+        width: 100%;
+        padding: 18px;
+        box-sizing: border-box;
+        display: grid;
+        gap: 12px;
+        background: rgba(27, 48, 33, 0.72);
+        border: 2px solid rgba(230, 244, 224, 0.28);
+        border-radius: 12px;
+        box-shadow:
+          inset 0 0 0 4px rgba(15, 27, 18, 0.28),
+          0 16px 35px rgba(29, 50, 32, 0.32);
+        backdrop-filter: blur(8px);
       }
 
       .menu-button {
-        background: linear-gradient(180deg, #7cb342 0%, #558b2f 100%);
-        border: 4px solid #33691e;
-        border-radius: 6px;
+        width: 100%;
+        min-height: 58px;
+        border: 2px solid #9eaa91;
+        border-radius: 7px;
         color: #fff;
-        font-size: 24px;
-        font-weight: bold;
-        padding: 16px 80px;
-        margin: 10px;
-        cursor: pointer;
-        text-shadow: 2px 2px 2px rgba(0,0,0,0.4);
-        box-shadow: 0 6px 0 #33691e, 0 8px 15px rgba(0,0,0,0.3);
-        transition: all 0.1s ease;
-        text-transform: uppercase;
+        background: linear-gradient(180deg, #737d6c 0%, #4d5848 100%);
+        box-shadow:
+          inset 0 2px 0 rgba(255,255,255,0.18),
+          inset 0 -4px 0 rgba(27,35,26,0.38),
+          0 5px 0 #30392d;
+        font-size: 18px;
+        font-weight: 800;
         letter-spacing: 2px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 2px rgba(0,0,0,0.5);
+        cursor: pointer;
+        transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+      }
+
+      .menu-button.primary {
+        border-color: #b4d18a;
+        background: linear-gradient(180deg, #78a94d 0%, #507936 100%);
+        box-shadow:
+          inset 0 2px 0 rgba(255,255,255,0.22),
+          inset 0 -4px 0 rgba(38,72,29,0.45),
+          0 5px 0 #355529;
       }
 
       .menu-button:hover {
-        background: linear-gradient(180deg, #8bc34a 0%, #689f38 100%);
+        filter: brightness(1.12);
         transform: translateY(-2px);
-        box-shadow: 0 8px 0 #33691e, 0 10px 20px rgba(0,0,0,0.3);
       }
 
       .menu-button:active {
-        transform: translateY(4px);
-        box-shadow: 0 2px 0 #33691e, 0 4px 10px rgba(0,0,0,0.3);
+        transform: translateY(3px);
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.25), 0 2px 0 #30392d;
       }
 
       #menu-footer {
         position: absolute;
-        bottom: 20px;
-        font-size: 14px;
-        color: rgba(255,255,255,0.7);
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        bottom: 18px;
+        z-index: 3;
+        color: rgba(255,255,255,0.72);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.5);
       }
 
       /* Decorative blocks */
       .menu-block {
         position: absolute;
-        width: 60px;
-        height: 60px;
-        background: #8b6914;
-        border: 3px solid #5d4e37;
-        box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
-        opacity: 0.6;
+        z-index: 1;
+        width: clamp(38px, 5vw, 72px);
+        aspect-ratio: 1;
+        background:
+          radial-gradient(circle at 30% 28%, #b4a66b 0 7%, transparent 8%),
+          repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 3px, transparent 3px 14px),
+          #686b65;
+        border: 3px solid rgba(50,52,48,0.65);
+        box-shadow: inset 0 0 18px rgba(0,0,0,0.18), 0 12px 25px rgba(38,58,35,0.18);
+        opacity: 0.78;
+        animation: blockFloat 6s ease-in-out infinite;
       }
 
-      .menu-block.grass {
-        background: linear-gradient(180deg, #4a7c23 0%, #4a7c23 30%, #8b6914 30%, #8b6914 100%);
+      .menu-block.ore-coal {
+        background:
+          radial-gradient(circle at 28% 30%, #20231f 0 10%, transparent 11%),
+          radial-gradient(circle at 68% 62%, #252825 0 12%, transparent 13%),
+          #73766f;
       }
 
-      .menu-block:nth-child(1) { top: 10%; left: 5%; transform: rotate(15deg); }
-      .menu-block:nth-child(2) { top: 20%; right: 8%; transform: rotate(-10deg); }
-      .menu-block:nth-child(3) { bottom: 15%; left: 10%; transform: rotate(25deg); }
-      .menu-block:nth-child(4) { bottom: 25%; right: 5%; transform: rotate(-20deg); }
+      .menu-block.ore-copper {
+        background:
+          radial-gradient(circle at 32% 30%, #61a9a1 0 12%, transparent 13%),
+          radial-gradient(circle at 68% 68%, #986853 0 10%, transparent 11%),
+          #747770;
+      }
+
+      .menu-block:nth-of-type(1) { top: 11%; left: 7%; transform: rotate(12deg); }
+      .menu-block:nth-of-type(2) { top: 19%; right: 9%; transform: rotate(-9deg); animation-delay: -1.5s; }
+      .menu-block:nth-of-type(3) { bottom: 14%; left: 11%; transform: rotate(20deg); animation-delay: -3s; }
+      .menu-block:nth-of-type(4) { bottom: 24%; right: 6%; transform: rotate(-16deg); animation-delay: -4.5s; }
+
+      @keyframes blockFloat {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -10px; }
+      }
 
       /* Loading indicator */
       #loading-text {
-        font-size: 16px;
-        color: rgba(255,255,255,0.8);
-        margin-top: 20px;
         display: none;
+        margin-top: 14px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
       }
 
-      #loading-text.visible {
-        display: block;
-      }
-
-      @keyframes pulse {
-        0%, 100% { opacity: 0.6; }
-        50% { opacity: 1; }
-      }
+      #loading-text.visible { display: block; animation: pulse 1s ease-in-out infinite; }
 
       /* Settings Menu */
       #settings-menu {
@@ -469,20 +594,33 @@
   <body>
     <!-- Main Menu -->
     <div id="main-menu">
-      <div class="menu-block grass"></div>
-      <div class="menu-block"></div>
-      <div class="menu-block grass"></div>
-      <div class="menu-block"></div>
-      
-      <h1 id="menu-title">MINECRAFT JS</h1>
-      <p id="menu-subtitle">A JavaScript Minecraft Clone</p>
-      
-      <button id="play-button" class="menu-button">Play</button>
-      <button id="settings-button" class="menu-button">Settings</button>
-      
-      <div id="loading-text">Loading world...</div>
-      
-      <div id="menu-footer">Click Play to start your adventure</div>
+      <div class="menu-cave" aria-hidden="true">
+        <div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div>
+        <div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile coal"></div><div class="cave-tile coal"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div>
+        <div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile copper"></div><div class="cave-tile copper"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile"></div>
+        <div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile copper"></div><div class="cave-tile copper"></div><div class="cave-tile copper"></div><div class="cave-tile"></div><div class="cave-tile andesite"></div><div class="cave-tile andesite"></div><div class="cave-tile"></div><div class="cave-tile iron"></div><div class="cave-tile iron"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile diorite"></div><div class="cave-tile diorite"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile coal"></div><div class="cave-tile"></div>
+        <div class="cave-tile diorite"></div><div class="cave-tile"></div><div class="cave-tile copper"></div><div class="cave-tile copper"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile andesite"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile diamond"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile iron"></div><div class="cave-tile iron"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div>
+        <div class="cave-tile diorite"></div><div class="cave-tile diorite"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile diamond"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile"></div><div class="cave-tile andesite"></div><div class="cave-tile andesite"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div>
+        <div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile andesite"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div><div class="cave-tile deepslate"></div><div class="cave-tile"></div><div class="cave-tile andesite"></div><div class="cave-tile andesite"></div><div class="cave-tile diorite"></div><div class="cave-tile"></div><div class="cave-tile granite"></div><div class="cave-tile"></div><div class="cave-tile coal"></div><div class="cave-tile coal"></div><div class="cave-tile"></div><div class="cave-tile deepslate"></div>
+      </div>
+
+      <div class="menu-grassrow" aria-hidden="true">
+        <div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div><div class="menu-grassblock"></div>
+      </div>
+
+      <main class="menu-shell">
+        <h1 id="menu-title">HYPERCRAFT</h1>
+        <p id="menu-subtitle">A JavaScript Adventure</p>
+
+        <div class="menu-actions">
+          <button id="play-button" class="menu-button primary">Play</button>
+          <button id="settings-button" class="menu-button">Settings</button>
+        </div>
+
+        <div id="loading-text">Loading world...</div>
+      </main>
+
+      <div id="menu-footer">Single-player sandbox</div>
     </div>
 
     <!-- Settings Menu -->
@@ -547,7 +685,6 @@
         </div>
       </div>
     </div>
-    <div id="credits">Textures from Minecraft © Mojang Studios / Microsoft — used for educational purposes.</div>
     <div id="hotbar" class="hidden">
       <div class="hotbar-slot selected" id="slot-0"></div>
       <div class="hotbar-slot" id="slot-1"></div>
