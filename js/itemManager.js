@@ -21,11 +21,13 @@ export default class ItemManager {
       const status = item.update(dt, playerAABB);
 
       if (status === 'pickup') {
-        // Add to inventory
+        // Add to inventory; leave the item in the world if the hotbar is full.
         if (this.inventory && typeof this.inventory.addItem === 'function') {
-          this.inventory.addItem(item.blockId, 1);
+          if (!this.inventory.addItem(item.blockId, 1)) continue;
+        } else {
+          continue;
         }
-        // Remove from scene and array
+        // Remove from scene and array only after a successful pickup.
         this.scene.remove(item.mesh);
         item.dispose();
         this.items.splice(i, 1);

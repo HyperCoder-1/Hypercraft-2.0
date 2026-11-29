@@ -382,23 +382,35 @@ export default class Inventory {
   }
 
   addItem(id, qty=1) {
-    // put in selected slot or merge if same
-    const slot = this.slots[this.selectedIndex];
-    if (slot.id === id || slot.id === BLOCK_AIR) {
-      slot.id = id;
-      slot.count += qty;
-      this._updateSlotUI(this.selectedIndex);
-      return true;
-    }
-    // otherwise first empty slot
-    for (let i=0;i<this.hotbarSize;i++) {
-      if (this.slots[i].id===BLOCK_AIR) {
-        this.slots[i].id=id;
-        this.slots[i].count=qty;
+    // Merge into an existing stack of the same item before filling another slot.
+    for (let i = 0; i < this.hotbarSize; i++) {
+      const slot = this.slots[i];
+      if (slot.id === id) {
+        slot.count += qty;
         this._updateSlotUI(i);
         return true;
       }
     }
+
+    // Then prefer the selected slot if it is empty.
+    const selectedSlot = this.slots[this.selectedIndex];
+    if (selectedSlot.id === BLOCK_AIR) {
+      selectedSlot.id = id;
+      selectedSlot.count = qty;
+      this._updateSlotUI(this.selectedIndex);
+      return true;
+    }
+
+    // Otherwise use the first empty slot.
+    for (let i = 0; i < this.hotbarSize; i++) {
+      if (this.slots[i].id === BLOCK_AIR) {
+        this.slots[i].id = id;
+        this.slots[i].count = qty;
+        this._updateSlotUI(i);
+        return true;
+      }
+    }
+
     return false; // no space
   }
 }
