@@ -36,6 +36,9 @@ function saveSettings() {
 let gameStarted = false;
 
 export function initMenu() {
+  const crosshair = document.getElementById('crosshair');
+  if (crosshair) crosshair.style.display = 'none';
+
   const mainMenu = document.getElementById('main-menu');
   const playButton = document.getElementById('play-button');
   const settingsButton = document.getElementById('settings-button');
@@ -43,7 +46,6 @@ export function initMenu() {
   const settingsBack = document.getElementById('settings-back');
   const settingsSave = document.getElementById('settings-save');
   const loadingText = document.getElementById('loading-text');
-  const crosshair = document.getElementById('crosshair');
 
   // Settings inputs
   const viewDistanceInput = document.getElementById('setting-view-distance');
@@ -76,7 +78,6 @@ export function initMenu() {
 
   updateSettingsUI();
 
-  if (crosshair) crosshair.style.display = 'none';
   viewDistanceInput.addEventListener('input', () => {viewDistanceValue.textContent = viewDistanceInput.value;});
   fovInput.addEventListener('input', () => {fovValue.textContent = fovInput.value + '°';});
   sensitivityInput.addEventListener('input', () => {sensitivityValue.textContent = sensitivityInput.value;});
@@ -99,6 +100,7 @@ export function initMenu() {
 
   // Play button
   playButton.addEventListener('click', () => {
+    if (document.pointerLockElement) document.exitPointerLock?.();
     if (gameStarted) return;
     gameStarted = true;
     
@@ -107,13 +109,12 @@ export function initMenu() {
     playButton.textContent = 'Loading...';
     loadingText.classList.add('visible');
 
-    // Small delay to show loading state, then start game
-    setTimeout(() => {
-      mainMenu.classList.add('hidden');
-      if (crosshair) crosshair.style.display = '';
-      window.dispatchEvent(new CustomEvent('game:world-state', { detail: { inWorld: false } }));
-      main();
-      window.dispatchEvent(new CustomEvent('game:world-state', { detail: { inWorld: true } }));
-    }, 100);
+    mainMenu.classList.add('hidden');
+    window.dispatchEvent(new CustomEvent('game:world-state', { detail: { inWorld: false } }));
+    main();
+    window.dispatchEvent(new CustomEvent('game:world-state', { detail: { inWorld: true } }));
+
+    const canvas = document.querySelector('canvas');
+    canvas?.requestPointerLock?.();
   });
 }

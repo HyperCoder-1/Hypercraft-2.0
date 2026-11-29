@@ -368,8 +368,19 @@ export function main() {
   renderer.domElement.style.zIndex = '0';
   document.body.appendChild(renderer.domElement);
 
+  const crosshair = document.getElementById('crosshair');
+  const syncCrosshair = () => {
+    if (crosshair) {
+      crosshair.style.display = document.pointerLockElement === renderer.domElement ? 'block' : 'none';
+    }
+  };
+  document.addEventListener('pointerlockchange', syncCrosshair);
+  syncCrosshair();
+
   renderer.domElement.addEventListener('click', () => {
-    renderer.domElement.requestPointerLock();
+    if (!document.pointerLockElement) {
+      renderer.domElement.requestPointerLock?.();
+    }
   });
 
   function getFirstPersonRay() {

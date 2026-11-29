@@ -200,6 +200,10 @@ export default class Inventory {
     this.invOverlay.classList.remove('hidden');
     this.setVisible(this._shouldShowHotbar());
     this.populateInventory();
+
+    if (document.pointerLockElement) {
+      document.exitPointerLock?.();
+    }
   }
 
   closeInventory() {
@@ -208,6 +212,9 @@ export default class Inventory {
     this.invOverlay.classList.add('hidden');
     this.invGrid.innerHTML = '';
     this.setVisible(this._shouldShowHotbar());
+
+    const canvas = document.querySelector('canvas');
+    if (canvas && this.inWorld) canvas.requestPointerLock?.();
   }
 
   toggleCreativeMode() {
@@ -255,6 +262,7 @@ export default class Inventory {
     if (!this.craftOverlay) return;
     this.closeInventory();
     this.craftOverlay.classList.remove('hidden');
+    if (document.pointerLockElement) document.exitPointerLock?.();
     this._renderCraftingGrid();
     this._updateCraftResult();
     this._bindCraftingSlots();
@@ -263,9 +271,8 @@ export default class Inventory {
   closeCrafting() {
     if (!this.craftOverlay) return;
     this.craftOverlay.classList.add('hidden');
-    this.craftGrid.forEach(cell => { cell.id = BLOCK_AIR; cell.count = 0; });
-    this.craftGridEl.innerHTML = '';
-    this.craftResultEl.innerHTML = '';
+    const canvas = document.querySelector('canvas');
+    if (canvas && this.inWorld) canvas.requestPointerLock?.();
   }
 
   _renderCraftingGrid() {

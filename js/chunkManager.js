@@ -27,8 +27,10 @@ export const texturePaths = {
   diamondOre: 'assets/textures/block/diamond_ore.png',
   oakSide: 'assets/textures/block/oak_log.png',
   oakTop: 'assets/textures/block/oak_log_top.png',
-  cactus: 'assets/textures/block/cactus.png',
-  grassSnowSide: 'assets/textures/block/grass_block_snow_side.png',
+  cactusSide: 'assets/textures/block/cactus_side.png',
+  cactusTop: 'assets/textures/block/cactus_top.png',
+  cactus: 'assets/textures/block/cactus_side.png',
+  grassSnowSide: 'assets/textures/block/grass_block_snow.png',
   deadBush: 'assets/textures/block/dead_bush.png',
   tallGrass: 'assets/textures/block/tall_grass_top.png',
   roseBush: 'assets/textures/block/rose_bush_top.png',
@@ -47,6 +49,38 @@ export const texturePaths = {
   glowstone: 'assets/textures/block/glowstone.png',
   netherrack: 'assets/textures/block/netherrack.png',
   soulSand: 'assets/textures/block/soul_sand.png',
+  lapisOre: 'assets/textures/block/lapis_ore.png',
+  redstoneOre: 'assets/textures/block/redstone_ore.png',
+  quartzOre: 'assets/textures/block/nether_quartz_ore.png',
+  cryingObsidian: 'assets/textures/block/crying_obsidian.png',
+  ancient_debris_side: 'assets/textures/block/ancient_debris_side.png',
+  basalt_side: 'assets/textures/block/basalt_side.png',
+  netherBricks: 'assets/textures/block/nether_bricks.png',
+  blackstone: 'assets/textures/block/blackstone.png',
+  polishedBlackstone: 'assets/textures/block/polished_blackstone.png',
+  polishedBlackstoneBricks: 'assets/textures/block/polished_blackstone_bricks.png',
+  endStone: 'assets/textures/block/end_stone.png',
+  endStoneBricks: 'assets/textures/block/end_stone_bricks.png',
+  purpurBlock: 'assets/textures/block/purpur_block.png',
+  purpurPillar: 'assets/textures/block/purpur_pillar.png',
+  purpurPillarTop: 'assets/textures/block/purpur_pillar_top.png',
+  oakPlanks: 'assets/textures/block/oak_planks.png',
+  sprucePlanks: 'assets/textures/block/spruce_planks.png',
+  birchPlanks: 'assets/textures/block/birch_planks.png',
+  junglePlanks: 'assets/textures/block/jungle_planks.png',
+  acaciaPlanks: 'assets/textures/block/acacia_planks.png',
+  darkOakPlanks: 'assets/textures/block/dark_oak_planks.png',
+  packedIce: 'assets/textures/block/packed_ice.png',
+  snowBlock: 'assets/textures/block/snow.png',
+  clayBlock: 'assets/textures/block/clay.png',
+  melonBlock: 'assets/textures/block/melon_side.png',
+  melonTop: 'assets/textures/block/melon_top.png',
+  leatherBlock: 'assets/textures/block/leather_block.png',
+  stoneBrickSlab: 'assets/textures/block/stone_bricks.png',
+  purpurSlab: 'assets/textures/block/purpur_block.png',
+  prismarineSlab: 'assets/textures/block/prismarine.png',
+  darkPrismarineSlab: 'assets/textures/block/dark_prismarine.png',
+  prismarineBricksSlab: 'assets/textures/block/prismarine_bricks.png',
   // ... etc; the same object will be referenced by _createMaterials and inventory
 };
 
@@ -102,9 +136,12 @@ export function getTextureKeyForBlockId(id) {
   switch (id) {
     case BLOCK_DIRT: return 'dirt';
     case BLOCK_SAND: return 'sand';
-    case BLOCK_GRASS: return 'grassSide';
+    case BLOCK_RED_SAND: return 'redSand';
+    case BLOCK_GRASS: return 'grassTop';
+    case BLOCK_GRASS_SNOW: return 'grassSnowSide';
     case BLOCK_STONE: return 'stone';
     case BLOCK_GRAVEL: return 'gravel';
+    case BLOCK_CLAY: return 'clay';
     case BLOCK_BEDROCK: return 'bedrock';
     case BLOCK_SNOW: return 'snow';
     case BLOCK_ICE: return 'ice';
@@ -112,13 +149,54 @@ export function getTextureKeyForBlockId(id) {
     case BLOCK_IRON_ORE: return 'ironOre';
     case BLOCK_GOLD_ORE: return 'goldOre';
     case BLOCK_DIAMOND_ORE: return 'diamondOre';
+    case BLOCK_EMERALD_ORE: return 'emeraldOre';
+    case BLOCK_LAPIS_ORE: return 'lapisOre';
+    case BLOCK_REDSTONE_ORE: return 'redstoneOre';
+    case BLOCK_NETHERRACK: return 'netherrack';
+    case BLOCK_NETHER_BRICK: return 'netherBricks';
+    case BLOCK_SOUL_SAND: return 'soulSand';
+    case BLOCK_GLOWSTONE: return 'glowstone';
+    case BLOCK_QUARTZ_ORE: return 'quartzOre';
+    case BLOCK_OBSIDIAN: return 'obsidian';
+    case BLOCK_CRYING_OBSIDIAN: return 'cryingObsidian';
+    case BLOCK_ANCIENT_DEBRIS: return 'ancient_debris_side';
+    case BLOCK_BASALT: return 'basalt_side';
+    case BLOCK_BLACKSTONE: return 'blackstone';
+    case BLOCK_POLISHED_BLACKSTONE: return 'polishedBlackstone';
+    case BLOCK_POLISHED_BLACKSTONE_BRICKS: return 'polishedBlackstoneBricks';
+    case BLOCK_END_STONE: return 'endStone';
+    case BLOCK_END_STONE_BRICKS: return 'endStoneBricks';
+    case BLOCK_PURPUR_BLOCK: return 'purpurBlock';
+    case BLOCK_PURPUR_PILLAR: return 'purpurPillar';
+    case BLOCK_WOOD: return 'oakSide';
+    case BLOCK_LEAVES: return 'oakLeaves';
     case BLOCK_CACTUS: return 'cactus';
     case BLOCK_DEAD_BUSH: return 'deadBush';
     case BLOCK_TALL_GRASS: return 'tallGrass';
     case BLOCK_ROSE_BUSH: return 'roseBush';
     case BLOCK_SUNFLOWER: return 'sunflower';
     case BLOCK_CRAFTING_TABLE: return 'craftingTable';
-    default: return null;
+    case BLOCK_OAK_PLANKS: return 'oakPlanks';
+    case BLOCK_SPRUCE_PLANKS: return 'sprucePlanks';
+    case BLOCK_BIRCH_PLANKS: return 'birchPlanks';
+    case BLOCK_JUNGLE_PLANKS: return 'junglePlanks';
+    case BLOCK_ACACIA_PLANKS: return 'acaciaPlanks';
+    case BLOCK_DARK_OAK_PLANKS: return 'darkOakPlanks';
+    case BLOCK_PACKED_ICE: return 'packedIce';
+    case BLOCK_SNOW_BLOCK: return 'snowBlock';
+    case BLOCK_CLAY_BLOCK: return 'clayBlock';
+    case BLOCK_MELON_BLOCK: return 'melonBlock';
+    case BLOCK_LEATHER_BLOCK: return 'leatherBlock';
+    case BLOCK_STONE_BRICK_SLAB: return 'stoneBrickSlab';
+    case BLOCK_PURPUR_SLAB: return 'purpurSlab';
+    case BLOCK_PRISMARINE_SLAB: return 'prismarineSlab';
+    case BLOCK_DARK_PRISMARINE_SLAB: return 'darkPrismarineSlab';
+    case BLOCK_PRISMARINE_BRICKS_SLAB: return 'prismarineBricksSlab';
+    case BLOCK_DISPLAY_CASE_BASE: return 'displayCaseBase';
+    case BLOCK_DISPLAY_CASE_GLASS: return 'displayCaseGlass';
+    case BLOCK_DISPLAY_CASE_LIGHT: return 'displayCaseLight';
+    case BLOCK_TITANIUM_BLOCK: return 'titaniumBlock';
+    case BLOCK_STEEL_BLOCK: return 'steelBlock';
   }
 }
 
@@ -350,7 +428,7 @@ export default class ChunkManager {
     const basaltMat = withMap('basalt_side');
     const blackstoneMat = withMap('blackstone');
     const polishedBlackstoneMat = withMap('polishedBlackstone');
-    const polishedBlackstoneBricksMat = withMap('polishedBlackstoneBricks');
+    const polishedBlackstoneBricksMat = withMap('polished_blackstone_bricks');
     const endStoneBricksMat = withMap('endStoneBricks');
     const purpurPillarMat = withMap('purpurPillar');
     const emeraldOreMat = withMap('emeraldOre');
